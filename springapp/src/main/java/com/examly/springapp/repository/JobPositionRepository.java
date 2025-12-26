@@ -1,0 +1,16 @@
+package com.examly.springapp.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import com.examly.springapp.model.JobPosition;
+import java.util.List;
+
+@Repository
+public interface JobPositionRepository extends JpaRepository<JobPosition,Long>{
+    
+    @Query("SELECT jp FROM JobPosition jp WHERE jp.positionTitle LIKE %:keyword% OR jp.description LIKE %:keyword%")
+    List<JobPosition> findByKeyword(@Param("keyword") String keyword);
+}
