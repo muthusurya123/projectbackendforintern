@@ -54,8 +54,8 @@ public class InterviewFeedbackController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/application/{applicationId}")
-    public ResponseEntity<List<InterviewFeedback>> getFeedbacksByJobApplication(@PathVariable long applicationId) {
+    @GetMapping("/application/{id}")
+    public ResponseEntity<List<InterviewFeedback>> getFeedbacksByJobApplication(@PathVariable("id") long applicationId) {
         List<InterviewFeedback> feedbacks = service.getByApplicationId(applicationId);
         return ResponseEntity.ok(feedbacks);
     }

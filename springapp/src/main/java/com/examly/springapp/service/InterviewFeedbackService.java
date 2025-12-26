@@ -29,8 +29,13 @@ public class InterviewFeedbackService {
     
     public InterviewFeedback update(long id, InterviewFeedback interviewFeedback) {
         if (repository.existsById(id)) {
-            interviewFeedback.setFeedbackId(id);
-            return repository.save(interviewFeedback);
+            InterviewFeedback existing = repository.findById(id).orElse(null);
+            if (existing != null) {
+                existing.setContent(interviewFeedback.getContent());
+                existing.setIsInternal(interviewFeedback.getIsInternal());
+                existing.setInterviewRound(interviewFeedback.getInterviewRound());
+                return repository.save(existing);
+            }
         }
         return null;
     }
